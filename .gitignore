@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.pyc
+tools/.tiles/
+tests/out/
+node_modules/
+.env*
