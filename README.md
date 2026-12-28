@@ -24,10 +24,15 @@ Snowboarding conditions for the six ski areas in North Carolina: Beech Mountain,
 pip install eccodes numpy
 python3 refresh.py data
 node tests/app.test.js
+node tests/site.test.js
 node tests/screens.js real    # screenshots in tests/out/
 ```
 
-The page runs as a Claude artifact and reads its data from the artifact's database: `weather/<id>`, `reports/<id>` and `checkins/<id>`. Opened anywhere else, it says that live conditions could not load.
+## As a website
+
+`.github/workflows/site.yml` fetches fresh weather every three hours and publishes the app with GitHub Pages. It does nothing until Pages is on: Settings > Pages > Source > GitHub Actions.
+
+The same page also runs as a Claude artifact, where it reads `weather/<id>` and `reports/<id>` from the artifact's database and riders can post how busy it is. The website has no rider reports.
 
 ## Where the data comes from
 
