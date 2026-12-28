@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const A=path.join(__dirname,'..','app')+'/';
-const load=()=>{const J=p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))),ids=['beech','sugar','app','cat','hatley','sapphire'],O=d=>Object.fromEntries(ids.map(i=>[i,J(d+'/'+i+'.json')]));return{W:O('data'),R:O('reports'),grid:J('data/grid.json'),alerts:J('data/alerts.json').list}};
+const load=()=>{const J=p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..','app',p))),ids=['beech','sugar','app','cat','hatley','sapphire'],O=d=>Object.fromEntries(ids.map(i=>[i,J(d+'/'+i+'.json')]));return{W:O('data'),R:O('reports'),grid:J('data/grid.json'),alerts:J('data/alerts.json').list}};
 
 fs.mkdirSync(path.join(__dirname,'out'),{recursive:true});
 (async()=>{const s=http.createServer((q,r)=>{const f=A+(q.url.slice(1)||'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'image/webp'});r.end(fs.readFileSync(f))}).listen(8124);

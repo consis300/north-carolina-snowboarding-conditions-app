@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 // node tests/screens.js [real]   screenshots with made-up numbers, or with data/ and reports/
 const A=path.join(__dirname,'..','app')+'/',real=process.argv[2];
-const load=()=>{const J=p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))),ids=['beech','sugar','app','cat','hatley','sapphire'],O=d=>Object.fromEntries(ids.map(i=>[i,J(d+'/'+i+'.json')]));return{W:O('data'),R:O('reports'),grid:J('data/grid.json'),alerts:J('data/alerts.json').list}};
+const load=()=>{const J=p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..','app',p))),ids=['beech','sugar','app','cat','hatley','sapphire'],O=d=>Object.fromEntries(ids.map(i=>[i,J(d+'/'+i+'.json')]));return{W:O('data'),R:O('reports'),grid:J('data/grid.json'),alerts:J('data/alerts.json').list}};
 
 const demo=(real)=>{const ids=['beech','sugar','app','cat','hatley','sapphire'];
  if(real)return real;
